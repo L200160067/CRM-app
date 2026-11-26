@@ -79,7 +79,7 @@ test('client service can be deleted via index component', function () {
         ->call('confirmDelete', $service->id)
         ->call('delete');
 
-    $this->assertDatabaseMissing('client_services', [
+    $this->assertSoftDeleted('client_services', [
         'id' => $service->id,
     ]);
 });

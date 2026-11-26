@@ -8,7 +8,7 @@
         <form wire:submit="save" class="space-y-4">
             <flux:select wire:model="form.client_id" label="Klien *">
                 <option value="">Pilih klien...</option>
-                @foreach ($clients as $client)
+                @foreach ($this->clients as $client)
                     <option value="{{ $client->id }}" wire:key="client-{{ $client->id }}">
                         {{ $client->name }}{{ $client->company_name ? ' — ' . $client->company_name : '' }}
                     </option>
@@ -17,7 +17,7 @@
 
             <flux:select wire:model.live="form.product_id" label="Produk / Layanan *">
                 <option value="">Pilih produk...</option>
-                @foreach ($products as $product)
+                @foreach ($this->products as $product)
                     <option value="{{ $product->id }}" wire:key="product-{{ $product->id }}">{{ $product->name }}</option>
                 @endforeach
             </flux:select>

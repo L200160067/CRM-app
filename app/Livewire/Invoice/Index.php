@@ -114,7 +114,10 @@ class Index extends Component
     }
 
     #[On('invoice-saved')]
-    public function refreshTable() {}
+    public function refreshTable(): void
+    {
+        unset($this->invoices);
+    }
 
     public function render()
     {

@@ -3,11 +3,13 @@
 namespace App\Livewire\Invoice;
 
 use App\Models\Invoice;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Show extends Component
 {
+    use AuthorizesRequests;
     public ?Invoice $invoice = null;
 
     #[On('load-invoice-show')]

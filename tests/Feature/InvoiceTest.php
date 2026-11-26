@@ -242,7 +242,7 @@ test('guests cannot access invoice print page', function () {
         ->assertRedirect(route('login'));
 });
 
-test('staff can access invoice print page', function () {
+test('staff cannot access invoice print page', function () {
     $staff = User::factory()->staff()->create();
     $client = Client::factory()->create();
     $invoice = Invoice::factory()->create([
@@ -254,7 +254,7 @@ test('staff can access invoice print page', function () {
     $this->withoutVite()
         ->actingAs($staff)
         ->get(route('invoices.print', $invoice))
-        ->assertOk();
+        ->assertForbidden();
 });
 
 test('invoice print page displays invoice number and client name', function () {

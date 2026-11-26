@@ -107,7 +107,10 @@ class Index extends Component
     }
 
     #[On('product-saved')]
-    public function refreshTable() {}
+    public function refreshTable(): void
+    {
+        unset($this->products);
+    }
 
     public function render()
     {

@@ -52,8 +52,9 @@ class Index extends Component
         return Role::cases();
     }
 
-    public function edit(User $user)
+    public function edit(int $id): void
     {
+        $user = User::findOrFail($id);
         $this->editingUserId = $user->id;
         $this->name = $user->name;
         $this->email = $user->email;
@@ -116,9 +117,9 @@ class Index extends Component
         $this->reset(['name', 'email', 'password', 'password_confirmation', 'role', 'editingUserId', 'showCreateModal']);
     }
 
-    public function confirmDelete(User $user)
+    public function confirmDelete(int $id): void
     {
-        $this->deletingUserId = $user->id;
+        $this->deletingUserId = $id;
     }
 
     public function delete()

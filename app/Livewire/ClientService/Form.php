@@ -8,6 +8,7 @@ use App\Models\ClientService;
 use App\Models\Product;
 use Flux;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -75,9 +76,19 @@ class Form extends Component
 
     public function render()
     {
-        return view('livewire.client-service.form', [
-            'clients' => Client::orderBy('name')->get(),
-            'products' => Product::orderBy('name')->get(),
-        ]);
+        return view('livewire.client-service.form');
+    }
+
+    // Provided to views
+    #[Computed]
+    public function clients()
+    {
+        return Client::orderBy('name')->get(['id', 'name', 'company_name']);
+    }
+
+    #[Computed]
+    public function products()
+    {
+        return Product::orderBy('name')->get(['id', 'name', 'default_price']);
     }
 }

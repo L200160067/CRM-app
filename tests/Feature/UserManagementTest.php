@@ -48,7 +48,7 @@ test('super admin can update a user', function () {
 
     Livewire::actingAs($superAdmin)
         ->test(Index::class)
-        ->call('edit', $user)
+        ->call('edit', $user->id)
         ->set('name', 'Updated Name')
         ->set('role', Role::Admin->value)
         ->call('save')
@@ -67,7 +67,7 @@ test('super admin cannot change their own role', function () {
 
     Livewire::actingAs($superAdmin)
         ->test(Index::class)
-        ->call('edit', $superAdmin)
+        ->call('edit', $superAdmin->id)
         ->set('role', Role::Admin->value)
         ->call('save')
         ->assertHasNoErrors()
@@ -82,7 +82,7 @@ test('super admin can delete a user', function () {
 
     Livewire::actingAs($superAdmin)
         ->test(Index::class)
-        ->call('confirmDelete', $user)
+        ->call('confirmDelete', $user->id)
         ->call('delete')
         ->assertDispatched('user-deleted');
 
@@ -96,7 +96,7 @@ test('super admin cannot delete themselves', function () {
 
     Livewire::actingAs($superAdmin)
         ->test(Index::class)
-        ->call('confirmDelete', $superAdmin)
+        ->call('confirmDelete', $superAdmin->id)
         ->call('delete')
         ->assertHasNoErrors()
         ->assertSee('Anda tidak dapat menghapus akun Anda sendiri.');
@@ -122,7 +122,7 @@ test('non super admin cannot perform user management actions', function () {
 
     Livewire::actingAs($admin)
         ->test(Index::class)
-        ->call('confirmDelete', $targetUser)
+        ->call('confirmDelete', $targetUser->id)
         ->call('delete')
         ->assertForbidden();
 });
