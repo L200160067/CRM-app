@@ -2,7 +2,7 @@
     <flux:modal name="invoice-show-modal" class="w-full md:w-[50rem]">
         @if($invoice)
             <!-- Absolute Top Right Status Badge -->
-            <div class="absolute top-6 right-6">
+            <div class="absolute top-5 right-14">
                 @php
                     $color = match ($invoice->status->value ?? $invoice->status) {
                         'draft' => 'zinc',

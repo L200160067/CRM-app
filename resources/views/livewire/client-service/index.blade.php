@@ -48,25 +48,22 @@
                         </flux:table.cell>
 
                         <flux:table.cell>
-                            <div class="text-sm">{{ $service->billing_cycle === 'Monthly' ? 'Bulanan' : 'Tahunan' }}</div>
+                            <div class="text-sm">{{ $service->billing_cycle?->label() ?? '-' }}</div>
                         </flux:table.cell>
 
                         <flux:table.cell>
                             @php
-                                $color = match ($service->status) {
+                                $statusValue = $service->status?->value ?? $service->status;
+                                $color = match ($statusValue) {
                                     'Active' => 'green',
                                     'Suspended' => 'red',
                                     'Expired' => 'zinc',
                                     'Pending' => 'yellow',
                                     default => 'zinc',
                                 };
-                                $label = match ($service->status) {
-                                    'Active' => 'Aktif',
-                                    'Suspended' => 'Ditangguhkan',
-                                    'Expired' => 'Kadaluarsa',
-                                    'Pending' => 'Pending',
-                                    default => $service->status,
-                                };
+                                $label = $service->status instanceof \App\Enums\ServiceStatus
+                                    ? $service->status->label()
+                                    : (string) $service->status;
                             @endphp
                             <flux:badge :color="$color" size="sm" inset="top bottom">{{ $label }}</flux:badge>
                         </flux:table.cell>
@@ -131,20 +128,17 @@
     <div class="sm:hidden space-y-3">
         @forelse ($this->services as $service)
             @php
-                $color = match ($service->status) {
+                $statusValue = $service->status?->value ?? $service->status;
+                $color = match ($statusValue) {
                     'Active' => 'green',
                     'Suspended' => 'red',
                     'Expired' => 'zinc',
                     'Pending' => 'yellow',
                     default => 'zinc',
                 };
-                $label = match ($service->status) {
-                    'Active' => 'Aktif',
-                    'Suspended' => 'Ditangguhkan',
-                    'Expired' => 'Kadaluarsa',
-                    'Pending' => 'Pending',
-                    default => $service->status,
-                };
+                $label = $service->status instanceof \App\Enums\ServiceStatus
+                    ? $service->status->label()
+                    : (string) $service->status;
             @endphp
             <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4"
                 wire:key="mobile-service-{{ $service->id }}">
@@ -180,7 +174,7 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-between mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                    <div class="text-xs text-zinc-400">{{ $service->billing_cycle === 'Monthly' ? 'Bulanan' : 'Tahunan' }}
+                    <div class="text-xs text-zinc-400">{{ $service->billing_cycle?->label() ?? '-' }}
                     </div>
                     <div class="text-right">
                         <div class="text-sm font-medium text-zinc-700 dark:text-zinc-300">

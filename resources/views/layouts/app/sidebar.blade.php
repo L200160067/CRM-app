@@ -14,7 +14,7 @@
         </flux:sidebar.header>
 
         <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Platform')" class="grid">
+            <flux:sidebar.group :heading="__('Menu Utama')" class="grid">
                 <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
                     wire:navigate>
                     {{ __('Dashboard') }}
@@ -23,28 +23,28 @@
                 {{-- Klien: Semua Role --}}
                 <flux:sidebar.item icon="users" :href="route('clients.index')"
                     :current="request()->routeIs('clients.*')" wire:navigate>
-                    {{ __('Clients') }}
+                    {{ __('Klien') }}
                 </flux:sidebar.item>
 
                 {{-- Produk: SuperAdmin, Admin, Marketing --}}
                 @if (auth()->user()->isSuperAdmin() || auth()->user()->isAdmin() || auth()->user()->isMarketing())
                     <flux:sidebar.item icon="squares-2x2" :href="route('products.index')"
                         :current="request()->routeIs('products.*')" wire:navigate>
-                        {{ __('Products') }}
+                        {{ __('Produk') }}
                     </flux:sidebar.item>
                 @endif
 
                 {{-- Client Services: Semua Role --}}
                 <flux:sidebar.item icon="server-stack" :href="route('client-services.index')"
                     :current="request()->routeIs('client-services.*')" wire:navigate>
-                    {{ __('Services') }}
+                    {{ __('Layanan') }}
                 </flux:sidebar.item>
 
                 {{-- Invoice: SuperAdmin & Admin --}}
                 @if (auth()->user()->isSuperAdmin() || auth()->user()->isAdmin())
                     <flux:sidebar.item icon="document-text" :href="route('invoices.index')"
                         :current="request()->routeIs('invoices.*')" wire:navigate>
-                        {{ __('Invoices') }}
+                        {{ __('Invoice') }}
                     </flux:sidebar.item>
                 @endif
 
@@ -52,7 +52,7 @@
                 @if (auth()->user()->isSuperAdmin())
                     <flux:sidebar.item icon="user-group" :href="route('users.index')"
                         :current="request()->routeIs('users.*')" wire:navigate>
-                        {{ __('Manage Users') }}
+                        {{ __('Kelola Pengguna') }}
                     </flux:sidebar.item>
                 @endif
             </flux:sidebar.group>
@@ -98,7 +98,7 @@
 
                 <flux:menu.radio.group>
                     <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                        {{ __('Settings') }}
+                        {{ __('Pengaturan') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
@@ -108,7 +108,7 @@
                     @csrf
                     <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle"
                         class="w-full cursor-pointer" data-test="logout-button">
-                        {{ __('Log Out') }}
+                        {{ __('Keluar') }}
                     </flux:menu.item>
                 </form>
             </flux:menu>

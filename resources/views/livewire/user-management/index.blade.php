@@ -26,6 +26,10 @@
         </div>
     @endif
 
+    <div class="mb-4">
+        <flux:pagination :paginator="$users" />
+    </div>
+
     <div class="overflow-x-auto -mx-3 px-3 sm:mx-0 sm:px-0">
         <flux:table>
             <flux:table.columns>
@@ -40,9 +44,7 @@
                     <flux:table.row wire:key="user-{{ $user->id }}">
                         <flux:table.cell>
                             <div class="flex items-center gap-3">
-                                <flux:avatar
-                                    src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&color=7F9CF5&background=EBF4FF"
-                                    size="sm" />
+                                <flux:avatar :name="$user->name" :initials="$user->initials()" size="sm" />
                                 <div class="font-medium">{{ $user->name }}</div>
                             </div>
                         </flux:table.cell>
@@ -53,7 +55,7 @@
                             <flux:badge size="sm" color="zinc">{{ $user->role->label() ?? 'Unknown' }}</flux:badge>
                         </flux:table.cell>
                         <flux:table.cell>
-                            <flux:dropdown>
+                            <flux:dropdown position="bottom" align="end">
                                 <flux:button variant="ghost" size="sm" icon="ellipsis-horizontal" inset="top bottom" />
                                 <flux:menu>
                                     <flux:menu.item wire:click="edit({{ $user->id }})" icon="pencil-square">Edit
@@ -84,10 +86,6 @@
                 @endforelse
             </flux:table.rows>
         </flux:table>
-    </div>
-
-    <div class="mt-4">
-        {{ $users->links() }}
     </div>
 
     <!-- Create / Edit User Modal -->

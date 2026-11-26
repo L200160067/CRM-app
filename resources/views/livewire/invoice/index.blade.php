@@ -205,7 +205,7 @@
                 <div class="flex items-center justify-between mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
                     <div class="text-xs text-zinc-400">Tempo: {{ $invoice->due_date->format('d M Y') }}</div>
                     <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Rp
-                        {{ number_format($invoice->grand_total, 0, ',', '.') }}</div>
+                        {{ number_format($invoice->grand_total, 2, ',', '.') }}</div>
                 </div>
             </div>
         @empty

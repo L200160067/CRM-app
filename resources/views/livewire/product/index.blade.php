@@ -95,9 +95,11 @@
                                     <flux:heading size="lg" class="mb-2 dark:text-zinc-200">Belum ada Produk</flux:heading>
                                     <flux:text class="text-zinc-500 dark:text-zinc-400 text-center mb-6 max-w-sm">Anda belum
                                         menambahkan data produk satupun. Tambahkan layanan atau produk pertama Anda.</flux:text>
-                                    <flux:button wire:click="$dispatchTo('product.form', 'load-product-form')"
-                                        x-on:click="$flux.modal('product-form-modal').show()" variant="primary"
-                                        icon="squares-plus" class="shadow-sm">Tambah Produk</flux:button>
+                                    @can('create', App\Models\Product::class)
+                                        <flux:button wire:click="$dispatchTo('product.form', 'load-product-form')"
+                                            x-on:click="$flux.modal('product-form-modal').show()" variant="primary"
+                                            icon="squares-plus" class="shadow-sm">Tambah Produk</flux:button>
+                                    @endcan
                                 @else
                                     <div
                                         class="p-4 rounded-full bg-zinc-100 dark:bg-zinc-800/50 outline outline-1 outline-zinc-200 dark:outline-zinc-700/50 mb-5 text-zinc-400 dark:text-zinc-500">
